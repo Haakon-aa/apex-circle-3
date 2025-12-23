@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Circle | Private Members Club</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: #0a0a0a;
+            color: #e8e8e8;
+            overflow-x: hidden;
+        }
+
+        .nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            color: #d4af37;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #e8e8e8;
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #d4af37;
+        }
+
+        .login-btn {
+            padding: 0.7rem 1.8rem;
+            background: transparent;
+            border: 1px solid #d4af37;
+            color: #d4af37;
+            text-decoration: none;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            margin-left: 2rem;
+        }
+
+        .login-btn:hover {
+            background: #d4af37;
+            color: #0a0a0a;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        .hero-content {
+            z-index: 1;
+            max-width: 900px;
+            padding: 0 2rem;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 300;
+            letter-spacing: 8px;
+            margin-bottom: 1.5rem;
+            color: #d4af37;
+            animation: fadeInUp 1.5s ease;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+            color: #b8b8b8;
+            font-weight: 300;
+            animation: fadeInUp 1.8s ease;
+        }
+
+        .hero-tagline {
+            font-size: 1rem;
+            letter-spacing: 2px;
+            margin-bottom: 3rem;
+            color: #888;
+            animation: fadeInUp 2.1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: transparent;
+            border: 2px solid #d4af37;
+            color: #d4af37;
+            text-decoration: none;
+            letter-spacing: 3px;
+            font-size: 0.9rem;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 2.4s ease;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: #d4af37;
+            transition: left 0.4s;
+            z-index: -1;
+        }
+
+        .cta-button:hover::before {
+            left: 0;
+        }
+
+        .cta-button:hover {
+            color: #0a0a0a;
+        }
+
+        .section {
+            padding: 8rem 5%;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 300;
+            letter-spacing: 6px;
+            margin-bottom: 1rem;
+            color: #d4af37;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #888;
+            margin-bottom: 5rem;
+            letter-spacing: 2px;
+        }
+
+        .premiere-events {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto 5rem;
+        }
+
+        .event-card {
+            padding: 2.5rem 2rem;
+            background: rgba(10, 10, 10, 0.6);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            text-align: center;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .event-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+
+        .event-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .event-card:hover {
+            background: rgba(26, 26, 26, 0.9);
+            border-color: #d4af37;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.2);
+        }
+
+        .event-card h3 {
+            font-size: 1.2rem;
+            font-weight: 400;
+            letter-spacing: 3px;
+            color: #d4af37;
+            margin-bottom: 0.5rem;
+        }
+
+        .event-card p {
+            font-size: 0.85rem;
+            color: #999;
+            letter-spacing: 1px;
+        }
+
+        .concierge-section {
+            background: #0a0a0a;
+            padding: 8rem 5%;
+        }
+
+        .concierge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .concierge-card {
+            padding: 3rem 2rem;
+            background: rgba(26, 26, 26, 0.6);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.4s;
+        }
+
+        .concierge-card:hover {
+            background: rgba(26, 26, 26, 0.9);
+            border-color: #d4af37;
+            transform: translateY(-5px);
+        }
+
+        .concierge-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #d4af37;
+        }
+
+        .concierge-card h3 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+            color: #e8e8e8;
+        }
+
+        .concierge-card p {
+            line-height: 1.8;
+            color: #999;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+        }
+
+        .concierge-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .concierge-list li {
+            padding: 0.6rem 0;
+            color: #b8b8b8;
+            letter-spacing: 1px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            font-size: 0.9rem;
+        }
+
+        .reciprocal-section {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            padding: 8rem 5%;
+        }
+
+        .reciprocal-intro {
+            max-width: 900px;
+            margin: 0 auto 4rem;
+            text-align: center;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #b8b8b8;
+            letter-spacing: 1px;
+        }
+
+        .clubs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .club-card {
+            padding: 2rem;
+            background: rgba(10, 10, 10, 0.8);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .club-card:hover {
+            border-color: #d4af37;
+            box-shadow: 0 5px 25px rgba(212, 175, 55, 0.15);
+        }
+
+        .club-name {
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            color: #d4af37;
+            margin-bottom: 0.5rem;
+        }
+
+        .club-location {
+            font-size: 0.85rem;
+            color: #888;
+            letter-spacing: 1px;
+        }
+
+        .membership {
+            background: #0a0a0a;
+        }
+
+        .membership-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .tier-card {
+            padding: 3rem;
+            background: rgba(10, 10, 10, 0.8);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            text-align: center;
+            transition: all 0.4s;
+        }
+
+        .tier-card:hover {
+            border-color: #d4af37;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.2);
+        }
+
+        .tier-name {
+            font-size: 1.8rem;
+            letter-spacing: 4px;
+            margin-bottom: 1rem;
+            color: #d4af37;
+        }
+
+        .tier-description {
+            font-size: 0.9rem;
+            color: #888;
+            margin-bottom: 2rem;
+            letter-spacing: 1px;
+            line-height: 1.6;
+        }
+
+        .tier-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .tier-features li {
+            padding: 0.8rem 0;
+            color: #b8b8b8;
+            letter-spacing: 1px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .apply-btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: transparent;
+            border: 1px solid #d4af37;
+            color: #d4af37;
+            text-decoration: none;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .apply-btn:hover {
+            background: #d4af37;
+            color: #0a0a0a;
+        }
+
+        .exclusivity {
+            text-align: center;
+            padding: 10rem 5%;
+            background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+        }
+
+        .exclusivity-text {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.3rem;
+            line-height: 2;
+            color: #b8b8b8;
+            letter-spacing: 2px;
+            font-style: italic;
+        }
+
+        .footer {
+            padding: 4rem 5%;
+            background: #000;
+            text-align: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer p {
+            color: #666;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+                letter-spacing: 4px;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="logo">APEX CIRCLE</div>
+        <ul class="nav-links">
+            <li><a href="#events">EVENTS</a></li>
+            <li><a href="#concierge">CONCIERGE</a></li>
+            <li><a href="#network">NETWORK</a></li>
+            <li><a href="#membership">MEMBERSHIP</a></li>
+            <li><a href="#" class="login-btn">LOG IN</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>APEX CIRCLE</h1>
+            <p class="hero-subtitle">PRIVATE MEMBERS CLUB</p>
+            <p class="hero-tagline">Access to the World's Most Exclusive Events & Networks</p>
+            <a href="#membership" class="cta-button">REQUEST INVITATION</a>
+        </div>
+    </section>
+
+    <section class="section premiere-events" id="events">
+        <h2 class="section-title">SIGNATURE EVENTS</h2>
+        <p class="section-subtitle">Guaranteed access to the world's most coveted experiences</p>
+        
+        <div class="events-grid">
+            <div class="event-card">
+                <h3>MONACO GRAND PRIX</h3>
+                <p>VIP hospitality, yacht access, and exclusive viewing</p>
+            </div>
+            
+            <div class="event-card">
+                <h3>THE MET GALA</h3>
+                <p>Red carpet access and after-party invitations</p>
+            </div>
+            
+            <div class="event-card">
+                <h3>CANNES FILM FESTIVAL</h3>
+                <p>Premiere screenings and private villa receptions</p>
+            </div>
+            
+            <div class="event-card">
+                <h3>ART BASEL</h3>
+                <p>Private tours, collector dinners, artist introductions</p>
+            </div>
+            
+            <div class="event-card">
+                <h3>THE OSCARS</h3>
+                <p>Academy Awards ceremony and Governors Ball</p>
+            </div>
+            
+            <div class="event-card">
+                <h3>THE BAFTAS</h3>
+                <p>British Academy Film Awards and exclusive after-parties</p>
+            </div>
+            
+            <div class="event-card">
+                <h3>SUPER BOWL</h3>
+                <p>Premium suites and VIP hospitality experiences</p>
+            </div>
+            
+            <div class="event-card">
+                <h3>PRIVATE GATHERINGS</h3>
+                <p>Intimate soirées with industry leaders and visionaries</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="concierge-section" id="concierge">
+        <h2 class="section-title">PREMIUM CONCIERGE</h2>
+        <p class="section-subtitle">Your dedicated team of specialists, available 24/7/365</p>
+        
+        <div class="concierge-grid">
+            <div class="concierge-card">
+                <div class="concierge-icon">◆</div>
+                <h3>LIFESTYLE MANAGEMENT</h3>
+                <p>From private jet charters to michelin reservations, we handle every detail of your exceptional lifestyle.</p>
+                <ul class="concierge-list">
+                    <li>Private Aviation & Superyacht Charters</li>
+                    <li>Impossible Restaurant Reservations</li>
+                    <li>Sold-Out Event Access</li>
+                    <li>Personal Shopping & Styling</li>
+                </ul>
+            </div>
+            
+            <div class="concierge-card">
+                <div class="concierge-icon">◆</div>
+                <h3>TRAVEL & EXPERIENCES</h3>
+                <p>Curated journeys and once-in-a-lifetime experiences tailored to your exact preferences.</p>
+                <ul class="concierge-list">
+                    <li>Private Island Rentals</li>
+                    <li>Exclusive Cultural Access</li>
+                    <li>Bespoke Safari & Expeditions</li>
+                    <li>VIP Festival & Event Packages</li>
+                </ul>
+            </div>
+            
+            <div class="concierge-card">
+                <div class="concierge-icon">◆</div>
+                <h3>WEALTH SERVICES</h3>
+                <p>Discreet coordination with your family office, advisors, and trusted partners worldwide.</p>
+                <ul class="concierge-list">
+                    <li>Investment Forum Coordination</li>
+                    <li>Strategic Introduction Services</li>
+                    <li>Legal & Financial Liaison</li>
+                    <li>Legacy Planning Support</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="reciprocal-section" id="network">
+        <h2 class="section-title">GLOBAL CLUB ACCESS</h2>
+        <p class="section-subtitle">Reciprocal privileges at the world's most prestigious private clubs</p>
+        
+        <p class="reciprocal-intro">
+            As an Apex Society member, enjoy seamless access to our curated network of elite establishments across major global cities. Your membership opens doors to London's most exclusive social scene and beyond.
+        </p>
+        
+        <div class="clubs-grid">
+            <div class="club-card">
+                <div class="club-name">THE ARTS CLUB</div>
+                <div class="club-location">Mayfair, London</div>
+            </div>
+            
+            <div class="club-card">
+                <div class="club-name">5 HERTFORD STREET</div>
+                <div class="club-location">Mayfair, London</div>
+            </div>
+            
+            <div class="club-card">
+                <div class="club-name">ANNABEL'S</div>
+                <div class="club-location">Mayfair, London</div>
+            </div>
+            
+            <div class="club-card">
+                <div class="club-name">12 HAY HILL</div>
+                <div class="club-location">Mayfair, London</div>
+            </div>
+            
+            <div class="club-card">
+                <div class="club-name">HOME HOUSE</div>
+                <div class="club-location">Marylebone, London</div>
+            </div>
+            
+            <div class="club-card">
+                <div class="club-name">64 PAVILION ROAD</div>
+                <div class="club-location">Knightsbridge, London</div>
+            </div>
+            
+            <div class="club-card">
+                <div class="club-name">THE CORE CLUB</div>
+                <div class="club-location">New York City, USA</div>
+            </div>
+            
+            <div class="club-card">
+                <div class="club-name">YACHT CLUB DE MONACO</div>
+                <div class="club-location">Monte Carlo, Monaco</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section membership" id="membership">
+        <h2 class="section-title">MEMBERSHIP TIERS</h2>
+        <p class="section-subtitle">Select your level of engagement</p>
+        
+        <div class="membership-grid">
+            <div class="tier-card">
+                <h3 class="tier-name">FOUNDING</h3>
+                <p class="tier-description">For the true connoisseur seeking unparalleled access</p>
+                <ul class="tier-features">
+                    <li>All Signature Events Guaranteed</li>
+                    <li>Unlimited Global Club Access</li>
+                    <li>24/7 Dedicated Concierge Team</li>
+                    <li>Priority Event & Retreat Booking</li>
+                    <li>Quarterly Investment Forums</li>
+                    <li>Private Jet & Yacht Coordination</li>
+                    <li>Guest Privileges (4 annually)</li>
+                </ul>
+                <a href="#" class="apply-btn">APPLY NOW</a>
+            </div>
+            
+            <div class="tier-card">
+                <h3 class="tier-name">PREMIER</h3>
+                <p class="tier-description">Comprehensive access to our global network</p>
+                <ul class="tier-features">
+                    <li>4 Signature Events Annually</li>
+                    <li>Full Reciprocal Club Network</li>
+                    <li>Premium Concierge Services</li>
+                    <li>Two Retreat Invitations</li>
+                    <li>Investment Forum Participation</li>
+                    <li>Member Directory Access</li>
+                    <li>Guest Privileges (2 annually)</li>
+                </ul>
+                <a href="#" class="apply-btn">APPLY NOW</a>
+            </div>
+            
+            <div class="tier-card">
+                <h3 class="tier-name">SELECT</h3>
+                <p class="tier-description">Your gateway to extraordinary connections</p>
+                <ul class="tier-features">
+                    <li>2 Signature Events Annually</li>
+                    <li>Select Reciprocal Club Access</li>
+                    <li>Concierge Support</li>
+                    <li>One Retreat Invitation</li>
+                    <li>Quarterly Networking Forums</li>
+                    <li>Digital Member Platform</li>
+                    <li>Guest Privileges (1 annually)</li>
+                </ul>
+                <a href="#" class="apply-btn">APPLY NOW</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="exclusivity">
+        <p class="exclusivity-text">
+            "Membership is not purchased—it is earned. Each candidate is carefully vetted to ensure alignment with our values of excellence, discretion, and meaningful contribution to our global community."
+        </p>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>APEX CIRCLE | PRIVATE MEMBERS CLUB</p>
+            <p style="margin-top: 1rem;">For membership inquiries: membership@apexcircle.com</p>
+            <p style="margin-top: 2rem; font-size: 0.75rem;">© 2025 Apex Circle. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.event-card, .concierge-card, .club-card, .tier-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.8s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
